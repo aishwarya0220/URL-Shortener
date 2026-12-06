@@ -18,6 +18,18 @@ export const connectRedis = async () => {
     }
 }
 
+export const testRedisPing = async () => {
+    const start = performance.now();
+
+    await redisClient.ping();
+
+    console.log(
+        'Redis PING:',
+        (performance.now() - start).toFixed(2),
+        'ms'
+    );
+};
+
 export const getCachedUrl = async (code: string): Promise<string | null> => {
     try{
         return await redisClient.get(code)
