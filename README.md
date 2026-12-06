@@ -83,3 +83,97 @@ Why shouldn't you put app.listen() inside your main app file? - [Because it coup
 
 - Cryptographically secure random number used for base62 encoding instead of id(bcoz of predictability). helps avoid circularity of Need shortCode to create Link -> Need ID to generate shortCode -> ID is generated when Link is created. Initially thought of first keeping shortcode as null then update after getting id but rejected due to unnecessary intermediary operation and Atomicity concerns.
 
+# k6 testing logs:
+
+- Without cache hit:
+
+k6 run  -e TARGET_URL=https://url-shortener-kekb.onrender.com/retrieve/XuksVJ9E load-tests/redirect-test.jsner> 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/redirect-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 2m5s max duration (incl. graceful stop):
+              * default: Up to 200 looping VUs for 1m35s over 5 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 14890   156.665123/s
+    checks_succeeded...: 100.00% 14890 out of 14890
+    checks_failed......: 0.00%   0 out of 14890
+
+    ✓ redirect successful
+
+    HTTP
+    http_req_duration..............: avg=716.67ms min=70.86ms med=706.89ms max=1.99s p(90)=1.2s p(95)=1.4s
+      { expected_response:true }...: avg=716.67ms min=70.86ms med=706.89ms max=1.99s p(90)=1.2s p(95)=1.4s
+    http_req_failed................: 0.00%  0 out of 14890
+    http_reqs......................: 14890  156.665123/s
+
+    EXECUTION
+    iteration_duration.............: avg=717.22ms min=70.86ms med=707.03ms max=1.99s p(90)=1.2s p(95)=1.4s
+    iterations.....................: 14890  156.665123/s
+    vus............................: 2      min=2          max=199
+    vus_max........................: 200    min=200        max=200
+
+    NETWORK
+    data_received..................: 3.9 MB 41 kB/s
+    data_sent......................: 895 kB 9.4 kB/s
+
+
+running (1m35.0s), 000/200 VUs, 14890 complete and 0 interrupted iterations
+default ✓ [======================================] 000/200 VUs  1m35s
+
+- With cache hits:
+
+k6 run  -e TARGET_URL=https://url-shortener-kekb.onrender.com/retrieve/XuksVJ9E load-tests/redirect-test.jsner> 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/redirect-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 2m5s max duration (incl. graceful stop):
+              * default: Up to 200 looping VUs for 1m35s over 5 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 29449   309.830419/s
+    checks_succeeded...: 100.00% 29449 out of 29449
+    checks_failed......: 0.00%   0 out of 29449
+
+    ✓ redirect successful
+
+    HTTP
+    http_req_duration..............: avg=360.59ms min=67.43ms med=386.27ms max=1.52s p(90)=596.57ms p(95)=607.7ms 
+      { expected_response:true }...: avg=360.59ms min=67.43ms med=386.27ms max=1.52s p(90)=596.57ms p(95)=607.7ms 
+    http_req_failed................: 0.00%  0 out of 29449
+    http_reqs......................: 29449  309.830419/s
+
+    EXECUTION
+    iteration_duration.............: avg=360.89ms min=67.43ms med=386.31ms max=1.52s p(90)=596.61ms p(95)=607.86ms
+    iterations.....................: 29449  309.830419/s
+    vus............................: 1      min=1          max=199
+    vus_max........................: 200    min=200        max=200
+
+    NETWORK
+    data_received..................: 6.7 MB 70 kB/s
+    data_sent......................: 1.4 MB 15 kB/s
+
+
+running (1m35.0s), 000/200 VUs, 29449 complete and 0 interrupted iterations
