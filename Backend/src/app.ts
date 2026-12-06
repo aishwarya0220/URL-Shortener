@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import router from '../server/routes/url';
 import retrieve from '../server/routes/return';
+import performance from 'server/routes/performance';
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.use(express.json());
 app.get('/', (req, res) => {
     res.send('This is the homepage');
 });
+
+app.get('/performance', performance)
 
 // Health check for the hosting platform
 app.get('/health', (req, res) => {
