@@ -9,10 +9,12 @@ app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 
-// Redis is only a cache. If it is down, requests fall back to the database,
-// so a Redis problem should not stop the server from starting.
-connectRedis().catch((err) => {
-    console.log('Redis unavailable, continuing without cache:', err);
-});
+connectRedis()
+    .then(async () => {
+        console.log('Redis connected successfully');
 
-testRedisPing()
+        await testRedisPing();
+    })
+    .catch((err) => {
+        console.log('Redis unavailable, continuing without cache:', err);
+    });
