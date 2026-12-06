@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
     res.send('This is the homepage');
 });
 
-app.get('/performance', performance)
+app.get('/benchmark', performance)
 
 // Health check for the hosting platform
 app.get('/health', (req, res) => {

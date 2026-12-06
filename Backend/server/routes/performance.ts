@@ -6,7 +6,7 @@ import { db } from '@prisma/db';
 
 const router = express.Router();
 
-router.get('/benchmark', async (req, res) => {
+router.get('/', async (req, res) => {
     const results = [];
 
     // Test Redis
