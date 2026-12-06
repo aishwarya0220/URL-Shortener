@@ -13,7 +13,9 @@ router.get('/:encodedUrl', async (req, res) => {
         const { encodedUrl } = req.params
     
         if(CACHE_ENABLED){
+            const start = performance.now();
             const cachedUrl = await getCachedUrl(encodedUrl)
+            console.log('Redis GET:', (performance.now() - start).toFixed(2), 'ms');
         
             if(cachedUrl){
                 console.log('CACHE HIT:', encodedUrl);
